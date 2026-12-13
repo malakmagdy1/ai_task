@@ -1,0 +1,15 @@
+ATLAS — Qwen Thinking Output Fix
+
+1. Stop FastAPI (Ctrl+C). Keep the frontend as it is.
+2. Copy backend/app/services/llm.py and backend/app/api/routes.py into
+   C:\1.malak\aitask\backend\app\... matching the same paths.
+3. Optional: copy backend/tests/test_thinking_cleanup.py into backend/tests/.
+4. In backend terminal run:
+   .\.venv\Scripts\python.exe -m pytest tests/test_thinking_cleanup.py -q
+5. Restart FastAPI:
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+6. Refresh the browser and open the prior conversation. Stored reasoning will
+   be hidden when loading it; no PDF re-upload or database reset is needed.
+7. Ask a NEW question; it should display the answer, not the thinking trace.
+
+NOTE: This fix does not claim to speed up generation; it cleans the answer.
