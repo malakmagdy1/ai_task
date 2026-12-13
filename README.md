@@ -178,3 +178,5 @@ Copy-Item .env.example .env -Force
 ```
 
 With the server running, open `http://127.0.0.1:8000/health`. Start frontend in a second terminal with `cd C:\1.malak\aitask\frontend; npm install; npm run dev`. First PDF upload may download a multilingual embedding model from Hugging Face.
+#   a i _ t a s k  
+ 
