@@ -2,12 +2,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.database import initialize_database
+from app.services.document_service import recover_interrupted
 from app.api.routes import router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     initialize_database()
+    recover_interrupted()
     yield
 
 

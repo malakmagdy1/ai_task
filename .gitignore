@@ -1,27 +1,24 @@
-# Secrets
+# Credentials
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-
 # Python
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
-
 # Node
 node_modules/
 dist/
-
-# Local application data
+coverage/
+# Local persistent app data (uploads, vector database, conversations)
 backend/data/
 *.db
 *.sqlite
 *.sqlite3
-
-# Editor and OS
+# OS / tools
 .vscode/
 .DS_Store
 Thumbs.db

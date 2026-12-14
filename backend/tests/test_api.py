@@ -1,9 +1,11 @@
 from fastapi.testclient import TestClient
 from app.main import app
 from app.core.config import get_settings
+from app.services import llm
 
 
 def test_health(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm, 'general_chat', lambda *_args: 'Hello!')
     get_settings.cache_clear()
     monkeypatch.setenv('DATA_DIR', str(tmp_path))
     with TestClient(app) as client:
@@ -13,7 +15,7 @@ def test_health(tmp_path, monkeypatch):
         cid = conversation.json()['id']
         assert client.get(f'/api/conversations/{cid}').json()['messages'] == []
         response = client.post('/api/chat', json={'conversation_id': cid, 'question': 'Hello'})
-        assert response.status_code == 400
+        assert response.status_code == 200
     get_settings.cache_clear()
 
 

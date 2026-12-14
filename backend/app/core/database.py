@@ -43,6 +43,15 @@ def initialize_database():
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
             );
+            CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id);
+            CREATE TABLE IF NOT EXISTS conversation_documents (
+                conversation_id TEXT NOT NULL,
+                document_id TEXT NOT NULL,
+                attached_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY(conversation_id,document_id),
+                FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
+                FOREIGN KEY(document_id) REFERENCES documents(id) ON DELETE CASCADE
+            );
+            CREATE INDEX IF NOT EXISTS idx_cd_document ON conversation_documents(document_id);
         ''')
-        # After a forced shutdown, an incomplete upload must not be searched.
-        db.execute("UPDATE documents SET status='failed', error='Interrupted during indexing; delete and re-upload.' WHERE status='processing'")
+

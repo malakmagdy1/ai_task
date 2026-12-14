@@ -1,10 +1,10 @@
-import fitz
+import pymupdf
 import pytest
 from app.services.pdf import extract_pages, chunk_pages, PDFValidationError
 
 
 def sample_pdf(text: str) -> bytes:
-    document = fitz.open()
+    document = pymupdf.open()
     page = document.new_page()
     if text:
         page.insert_text((70, 70), text)
