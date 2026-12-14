@@ -90,7 +90,11 @@ def _call_ollama(question: str, excerpts: list[dict], *, task: str = "question")
         'think': False,
         'format': RESPONSE_SCHEMA,
         'keep_alive': '30m',
-        'options': {'temperature': 0, 'num_predict': 550 if task != 'question' else 350, 'num_ctx': 6144 if task != 'question' else 4096},
+        'options': {
+            'temperature': 0,
+            'num_predict': settings.ollama_question_tokens if task == 'question' else settings.ollama_summary_tokens,
+            'num_ctx': settings.ollama_question_context if task == 'question' else settings.ollama_summary_context,
+        },
         'messages': [
             {'role': 'system', 'content': RULES},
             {'role': 'user', 'content': f'TASK: {task}\nEVIDENCE:\n{evidence}\n\nQUESTION:\n{question}\n\nReturn JSON only.'},
@@ -206,7 +210,11 @@ def general_chat(question: str, history: list[dict]) -> str:
     payload = {
         'model': settings.ollama_model, 'stream': False, 'think': False,
         'format': GENERAL_SCHEMA, 'keep_alive': '30m',
-        'options': {'temperature': 0.3, 'num_predict': 450, 'num_ctx': 4096},
+        'options': {
+            'temperature': 0.3,
+            'num_predict': settings.ollama_general_tokens,
+            'num_ctx': settings.ollama_general_context,
+        },
         'messages': messages,
     }
     request = Request(
